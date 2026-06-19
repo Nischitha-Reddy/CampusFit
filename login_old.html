@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMPUSFIT – Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            /* use emoji-capable fonts */
+            font-family: "Segoe UI", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+            background-image: url('img/dress4.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            /* ensure content sits above the background */
+            position: relative;
+            color: #fff;
+        }
+
+        /* subtle dark overlay to keep text readable */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            color: #111;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-overlay"></div>
+<div class="container">
+    <div class="header">
+        <h1>CAMPUSFIT</h1>
+        <p>Your Daily Outfit Companion for College ✨</p>
+    </div>
+
+    <div class="card" style="max-width:450px; margin:60px auto;">
+        <h2>Login</h2>
+        <p>Welcome back! Plan your outfit smartly.</p>
+
+    
+        <form method="POST" action="login.php">
+            <label><strong>Email</strong></label><br>
+            <input type="email" name="email" placeholder="Enter your email" required
+                   style="width:100%; padding:12px; border:3px solid black; border-radius:10px;">
+            <br><br>
+            <label><strong>Password</strong></label><br>
+            <input type="password" name="password" placeholder="Enter your password" required
+                   style="width:100%; padding:12px; border:3px solid black; border-radius:10px;">
+            <br><br>
+            <button class="btn" style="width:100%;" name="login">Login</button>
+        </form>
+
+        <br>
+        <p style="text-align:center;">
+            New user? <a href="signup.html"><strong>Create an account</strong></a>
+        </p>
+    </div>
+</div>
+</body>
+</html>

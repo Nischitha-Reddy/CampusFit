@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMPUSFIT – Sign Up</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>CAMPUSFIT</h1>
+        <p>Your Daily Outfit Companion for College ✨</p>
+    </div>
+
+    <div class="card" style="max-width: 500px; margin: 50px auto;">
+        <h2>Create Your Account</h2>
+        <p>Join CampusFit and get smart outfit recommendations</p>
+
+        <br>
+
+        <!-- IMPORTANT FIXES HERE -->
+        <form method="POST" action="signup.php">
+
+            <label><strong>Name</strong></label><br>
+            <input type="text" name="name" placeholder="Enter your name" required>
+
+            <br><br>
+
+            <label><strong>Email</strong></label><br>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <br><br>
+
+            <label><strong>Password</strong></label><br>
+            <input type="password" name="password" placeholder="Create a password" required>
+
+            <br><br>
+
+            <label><strong>Gender</strong></label><br>
+            <select name="gender" required>
+                <option value="">Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+
+            <br><br>
+
+            <button class="btn" type="submit" name="signup">Sign Up</button>
+
+        </form>
+
+        <br>
+
+        <p style="text-align:center;">
+            Already have an account?
+            <a href="login_old.html"><strong>Login</strong></a>
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

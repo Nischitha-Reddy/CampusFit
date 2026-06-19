@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMPUSFIT – Calendar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        function toggleWeekdays() {
+            const recurrence = document.getElementById("recurrence").value;
+            document.getElementById("weekdaysContainer").style.display = recurrence === 'weekly' ? 'block' : 'none';
+        }
+    </script>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>CAMPUSFIT</h1>
+        <p>Event Calendar</p>
+    </div>
+
+    <!-- CALENDAR CARD -->
+    <div class="card" style="max-width: 600px; margin: 50px auto;">
+        <h2>Add Event</h2>
+        <p>Mark important events to get outfit suggestions in advance</p>
+
+        <form method="POST" action="calendar.php">
+
+            <label><strong>Event Name</strong></label><br>
+            <input type="text" name="title" placeholder="Lab / Exam / Function" required
+                   style="width:100%; padding:12px; border:3px solid black; border-radius:10px;"><br><br>
+
+            <label><strong>Event Date</strong></label><br>
+            <input type="date" name="event_date" required
+                   style="width:100%; padding:12px; border:3px solid black; border-radius:10px;"><br><br>
+
+            <label><strong>Event Type</strong></label><br>
+            <select name="event_type" required
+                    style="width:100%; padding:12px; border:3px solid black; border-radius:10px;">
+                <option value="">Select type</option>
+                <option>Lab Day</option>
+                <option>Exam</option>
+                <option>College Function</option>
+                <option>Casual Day</option>
+            </select><br><br>
+
+            <label><strong>Dress Type</strong></label><br>
+            <select name="dress_type" required
+                    style="width:100%; padding:12px; border:3px solid black; border-radius:10px;">
+                <option value="">Select dress type</option>
+                <option>Formal</option>
+                <option>Semi-Formal</option>
+                <option>Casual</option>
+                <option>Sports/Athletic</option>
+                <option>Party Wear</option>
+                <option>Traditional</option>
+                <option>Business Casual</option>
+            </select><br><br>
+
+            <label><strong>Dress Description</strong></label><br>
+            <textarea name="dress_description" placeholder="Enter what type of dress you need (e.g., Blue formal shirt with black pants, athleisure wear, etc.)" required
+                    style="width:100%; padding:12px; border:3px solid black; border-radius:10px; height:100px; font-family: Arial;"></textarea><br><br>
+
+            <label><strong>Recurrence</strong></label><br>
+            <select name="recurrence" id="recurrence" onchange="toggleWeekdays()"
+                    style="width:100%; padding:12px; border:3px solid black; border-radius:10px;">
+                <option value="once">Once</option>
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+            </select><br><br>
+
+            <div id="weekdaysContainer" style="display:none;">
+                <label><strong>Weekdays (for weekly recurrence)</strong></label><br>
+                <input type="checkbox" name="weekdays[]" value="Monday"> Mon
+                <input type="checkbox" name="weekdays[]" value="Tuesday"> Tue
+                <input type="checkbox" name="weekdays[]" value="Wednesday"> Wed
+                <input type="checkbox" name="weekdays[]" value="Thursday"> Thu
+                <input type="checkbox" name="weekdays[]" value="Friday"> Fri
+                <input type="checkbox" name="weekdays[]" value="Saturday"> Sat
+                <input type="checkbox" name="weekdays[]" value="Sunday"> Sun
+                <br><br>
+            </div>
+
+            <button type="submit" name="add_event" class="btn" style="width:100%;">Save Event</button>
+
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

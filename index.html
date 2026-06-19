@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMPUSFIT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .landing-page {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 60px 80px;
+        }
+
+        /* Background Carousel */
+        .carousel-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: slideAnimation 12s infinite;
+        }
+
+        .carousel-slide:nth-child(1) {
+            background-image: url('img/dress1.jpg');
+            animation-delay: 0s;
+        }
+
+        .carousel-slide:nth-child(2) {
+            background-image: url('img/dress2.jpg');
+            animation-delay: 3s;
+        }
+
+        .carousel-slide:nth-child(3) {
+            background-image: url('img/dress3.jpg');
+            animation-delay: 6s;
+        }
+
+        .carousel-slide:nth-child(4) {
+            background-image: url('img/dress4.jpg');
+            animation-delay: 9s;
+        }
+
+        @keyframes slideAnimation {
+            0% { opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Dark overlay for better text contrast */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.1) 100%);
+            z-index: 2;
+        }
+
+        /* Content */
+        .landing-content {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+        }
+
+        /* Header */
+        .landing-header {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .landing-header h1 {
+            font-size: 72px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+            letter-spacing: 2px;
+        }
+
+        .landing-header p {
+            font-size: 24px;
+            color: #ffffff;
+            text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+            font-weight: 500;
+        }
+
+        /* Main Text Section */
+        .landing-main {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+        }
+
+        .landing-main h2 {
+            font-size: 48px;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .landing-main p {
+            font-size: 18px;
+            color: #ffffff;
+            text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        /* Button */
+        .landing-btn {
+            display: inline-block;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, #6C63FF 0%, #8E84FF 100%);
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+            width: fit-content;
+            text-align: center;
+        }
+
+        .landing-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(108, 99, 255, 0.6);
+            background: linear-gradient(135deg, #8E84FF 0%, #6C63FF 100%);
+        }
+
+        .landing-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Footer Button */
+        .landing-footer {
+            display: flex;
+            align-items: flex-end;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .landing-page {
+                padding: 40px;
+                text-align: center;
+            }
+
+            .landing-header h1 {
+                font-size: 48px;
+            }
+
+            .landing-header p {
+                font-size: 18px;
+            }
+
+            .landing-main h2 {
+                font-size: 32px;
+            }
+
+            .landing-main p {
+                font-size: 16px;
+            }
+
+            .landing-main {
+                max-width: 100%;
+            }
+
+            .landing-footer {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .landing-page {
+                padding: 20px;
+            }
+
+            .landing-header h1 {
+                font-size: 36px;
+            }
+
+            .landing-header p {
+                font-size: 16px;
+            }
+
+            .landing-main h2 {
+                font-size: 24px;
+            }
+
+            .landing-main p {
+                font-size: 14px;
+            }
+
+            .landing-btn {
+                padding: 12px 30px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="landing-page">
+    <!-- Background Carousel -->
+    <div class="carousel-container">
+        <div class="carousel-slide"></div>
+        <div class="carousel-slide"></div>
+        <div class="carousel-slide"></div>
+        <div class="carousel-slide"></div>
+    </div>
+
+    <!-- Dark Overlay for Text Contrast -->
+    <div class="overlay"></div>
+
+    <!-- Main Content -->
+    <div class="landing-content">
+        <!-- Header Section -->
+        <div class="landing-header">
+            <h1>CAMPUSFIT</h1>
+            <p>Your Daily Outfit Companion for College ✨</p>
+        </div>
+
+        <!-- Main Text Section -->
+        <div class="landing-main">
+            <h2>Never Wonder What to Wear</h2>
+            <p>
+                Get personalized outfit recommendations based on your
+                schedule, weather, and preferences.
+            </p>
+        </div>
+
+        <!-- Button Section -->
+        <div class="landing-footer">
+            <a href="login_old.html" class="landing-btn">Get Started</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

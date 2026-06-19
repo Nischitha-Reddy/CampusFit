@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAMPUSFIT – Preferences</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>CAMPUSFIT</h1>
+        <p>Set Your Preferences</p>
+    </div>
+
+    <!-- PREFERENCES CARD -->
+    <div class="card" style="max-width: 600px; margin: 50px auto;">
+        <h2>Outfit Preferences</h2>
+        <p>Help us recommend outfits that suit you best</p>
+
+        <br>
+
+        <form method="POST" action="preferences.php">
+
+            <label><strong>Favourite Color</strong></label><br>
+            <input type="text" name="favorite_color" placeholder="Eg: Black, Blue, Pastel" required
+                   style="width:100%; padding:12px; border:3px solid black; border-radius:10px;">
+
+            <br><br>
+
+            <label><strong>Comfort Level</strong></label><br>
+            <select name="comfort" required
+                    style="width:100%; padding:12px; border:3px solid black; border-radius:10px;">
+                <option value="">Select comfort</option>
+                <option>Very Comfortable</option>
+                <option>Moderate</option>
+                <option>Stylish</option>
+            </select>
+
+            <br><br>
+
+            <label><strong>Style Preference</strong></label><br>
+            <select name="style" required
+                    style="width:100%; padding:12px; border:3px solid black; border-radius:10px;">
+                <option value="">Select style</option>
+                <option>Casual</option>
+                <option>Formal</option>
+                <option>Ethnic</option>
+                <option>Sporty</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit" name="save_preferences" class="btn" style="width:100%;">Save Preferences</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
